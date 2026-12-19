@@ -60,3 +60,23 @@ All 8 Udatracker tests passed.
 
 Use tests to define business rules before implementation.
 Use a fresh repository dictionary in each test to avoid shared state.
+
+## Milestone 3 — Order Status Management
+
+Implemented `update_order_status(orders, order_id, new_status)`.
+
+Supported statuses:
+- Pending
+- Processing
+- Shipped
+- Delivered
+
+Validation:
+- Unknown order IDs raise `KeyError`.
+- Invalid statuses raise `ValueError`.
+- Invalid updates do not change the stored order.
+
+Testing:
+- All 11 unit tests pass.
+
+The application currently uses in-memory storage.

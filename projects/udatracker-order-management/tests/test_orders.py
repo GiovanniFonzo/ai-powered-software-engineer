@@ -1,6 +1,11 @@
 import pytest
 
-from src.orders import create_order, save_order, get_order_by_id
+from src.orders import (
+    create_order,
+    save_order,
+    get_order_by_id,
+    update_order_status,
+)
 
 
 def test_create_order_sets_pending_status():
@@ -72,3 +77,55 @@ def test_get_order_by_id_returns_none_for_unknown_id():
     result = get_order_by_id(orders, "unknown-id")
 
     assert result is None
+
+def test_update_order_status_to_processing():
+    orders = {}
+
+    order = create_order(
+        customer_name="Alice",
+        items=["Laptop"],
+    )
+
+    save_order(orders, order)
+
+    updated_order = update_order_status(
+        orders,
+        order["id"],
+        "Processing",
+    )
+
+    assert updated_order["status"] == "Processing"
+    assert get_order_by_id(orders, order["id"])["status"] == "Processing"
+
+
+def test_update_order_status_rejects_invalid_status():
+    orders = {}
+
+    order = create_order(
+        customer_name="Alice",
+        items=["Laptop"],
+    )
+
+    save_order(orders, order)
+
+    with pytest.raises(ValueError, match="Invalid order status"):
+        update_order_status(
+            orders,
+            order["id"],
+            "Unknown",
+        )
+
+    assert get_order_by_id(orders, order["id"])["status"] == "Pending"
+
+
+def test_update_order_status_rejects_unknown_order():
+    orders = {}
+
+    with pytest.raises(KeyError, match="Order not found"):
+        update_order_status(
+            orders,
+            "nonexistent-id",
+            "Processing",
+        )
+
+

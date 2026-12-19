@@ -26,7 +26,26 @@ def get_order_by_id(orders: dict, order_id: str) -> dict | None:
     """Return an order by ID, or None if it doesn't exist."""
     return orders.get(order_id)
 
+def update_order_status(
+    orders: dict,
+    order_id: str,
+    new_status: str,
+) -> dict:
+    """Update an existing order and return it."""
 
+    order = get_order_by_id(orders, order_id)
+
+    if order is None:
+        raise KeyError("Order not found")
+
+    allowed_statuses = {"Pending", "Processing", "Shipped", "Delivered"}
+
+    if new_status not in allowed_statuses:
+        raise ValueError("Invalid order status")
+
+    order["status"] = new_status
+
+    return order
 
 
 
