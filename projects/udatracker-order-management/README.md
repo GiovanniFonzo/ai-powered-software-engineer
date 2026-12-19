@@ -39,3 +39,24 @@ Milestone 1 result:
 
 Write tests first, implement the smallest solution,
 and refactor without changing expected behavior.
+
+## Milestone 2 — Order IDs, Storage and Retrieval
+
+Each created order receives a UUID string.
+
+The application provides:
+
+- `create_order()` — creates an order with a unique ID.
+- `save_order(orders, order)` — saves an order in a dictionary.
+- `get_order_by_id(orders, order_id)` — retrieves an order or returns None.
+
+Storage is in memory, so orders are not persisted between application runs.
+
+### Test results
+
+All 8 Udatracker tests passed.
+
+### Key learning
+
+Use tests to define business rules before implementation.
+Use a fresh repository dictionary in each test to avoid shared state.
