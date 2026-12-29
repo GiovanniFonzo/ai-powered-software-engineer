@@ -32,8 +32,6 @@ Each lesson follows this structure:
 6. Practical task
 7. Git commit
 
-## Current Focus
-
 ## Current Progress
 
 ### Course 1 — Test-Driven Development
