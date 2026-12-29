@@ -80,3 +80,38 @@ Testing:
 - All 11 unit tests pass.
 
 The application currently uses in-memory storage.
+
+## Milestone 4 — Flask REST API
+
+Implemented three HTTP endpoints using Flask:
+
+- POST /orders — Create and save an order (201 Created).
+- GET /orders/<order_id> — Retrieve an order (200 OK or 404 Not Found).
+- PATCH /orders/<order_id>/status — Update an order's status (200 OK).
+
+### Validation
+
+- Invalid order creation requests return HTTP 400.
+- Invalid status updates return HTTP 400.
+- Unknown order IDs return HTTP 404.
+- Successful requests return JSON responses.
+
+### Testing
+
+- 11 order business-logic tests.
+- 11 Flask API tests.
+- All 22 tests passing.
+
+### Installation
+
+From the Udatracker project directory:
+
+    python3 -m pip install -r requirements.txt
+
+### Run tests
+
+    python3 -m pytest -v
+
+### Current limitations
+
+Orders are stored in memory and do not persist across application restarts.
