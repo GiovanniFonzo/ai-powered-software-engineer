@@ -210,3 +210,33 @@ def test_create_order_api_rejects_non_object_json():
 
     assert response.status_code == 400
     assert response.get_json()["error"] == "A JSON object is required"
+
+
+def test_update_order_status_api_rejects_missing_status():
+    app = create_app()
+    client = app.test_client()
+
+    create_response = client.post(
+        "/orders",
+        json={
+            "customer_name": "Alice",
+            "items": ["Laptop"],
+        },
+    )
+
+    assert create_response.status_code == 201
+    order_id = create_response.get_json()["id"]
+
+    response = client.patch(
+        f"/orders/{order_id}/status",
+        json={},
+    )
+
+    assert response.status_code == 400
+    assert response.get_json()["error"] == "Valid status is required"
+
+    get_response = client.get(f"/orders/{order_id}")
+    assert get_response.get_json()["status"] == "Pending"
+
+
+
