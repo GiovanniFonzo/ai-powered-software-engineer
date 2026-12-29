@@ -70,4 +70,3 @@ Project: [Udatracker Order Management](projects/udatracker-order-management)
 ### Next Course — Design Patterns
 
 Next learning objective: understand and implement reusable software design patterns in Python.
-
