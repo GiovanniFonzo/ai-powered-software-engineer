@@ -237,6 +237,3 @@ def test_update_order_status_api_rejects_missing_status():
 
     get_response = client.get(f"/orders/{order_id}")
     assert get_response.get_json()["status"] == "Pending"
-
-
-
