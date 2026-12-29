@@ -34,11 +34,42 @@ Each lesson follows this structure:
 
 ## Current Focus
 
-Course 1: Test-Driven Development
+## Current Progress
 
-Current step:
+### Course 1 — Test-Driven Development
 
-- Course Introduction
-- Lesson Overview
-- Why Software Testing Matters
+Guided learning roadmap completed.
+
+Topics covered:
+- Test-Driven Development (Red → Green → Refactor)
+- Python and pytest
+- Unit and integration testing
+- Fixtures, mocking, and parameterization
+- Test coverage and regression testing
+- Continuous Integration with GitHub Actions
+- AI-assisted development with automated testing
+
+### Final Project — Udatracker Order Management System
+
+Implemented a Flask REST API using Test-Driven Development.
+
+Features:
+- Create and validate customer orders
+- Generate unique order identifiers
+- Store and retrieve orders in memory
+- Update order statuses
+- Handle invalid requests using HTTP status codes
+- Automated unit and API integration tests
+
+Results:
+- 23 automated tests passing locally
+- 100% statement coverage locally
+- GitHub Actions configured for automated testing
+- Latest GitHub checks passing
+
+Project: [Udatracker Order Management](projects/udatracker-order-management)
+
+### Next Course — Design Patterns
+
+Next learning objective: understand and implement reusable software design patterns in Python.
 
